@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens, "pendamping layanan publik".
+ * primary (#4F8EF7) is for illustration and accents only: white text on it fails contrast, so
+ * buttons and links use brand (#2864C7). warn/danger have darker *-ink variants for text.
+ */
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+
+  --color-primary: #4f8ef7;
+  --color-brand: #2864c7;
+  --color-brand-dark: #1d4c9a;
+  --color-brand-soft: #eaf2ff;
+  --color-canvas: #f6f9ff;
+  --color-surface: #ffffff;
+  --color-ink: #172b4d;
+  --color-muted: #5b6b82;
+  --color-line: #e5ecf5;
+  --color-field: #8b9bb4;
+  --color-ok: #25855a;
+  --color-ok-ink: #1c6b48;
+  --color-ok-soft: #e7f5ee;
+  --color-warn: #d99520;
+  --color-warn-ink: #855806;
+  --color-warn-soft: #fdf3df;
+  --color-danger: #d9534f;
+  --color-danger-ink: #b0322e;
+  --color-danger-soft: #fdecec;
+
+  --radius-control: 0.875rem;
+  --radius-card: 1.25rem;
+  --shadow-soft: 0 1px 2px rgb(23 43 77 / 0.04), 0 10px 28px -18px rgb(40 100 199 / 0.35);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-rise: rise 0.4s var(--ease-out-soft) backwards;
+  --animate-step-forward: step-forward 0.3s var(--ease-out-soft) backwards;
+  --animate-step-back: step-back 0.3s var(--ease-out-soft) backwards;
+  --animate-stamp: stamp 0.4s var(--ease-out-soft) backwards;
+  --animate-dot: dot 1s ease-in-out infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  @keyframes step-forward {
+    from {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+  }
+  @keyframes step-back {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+  }
+  @keyframes stamp {
+    0% {
+      opacity: 0;
+      transform: scale(1.5);
+    }
+    70% {
+      transform: scale(0.95);
+    }
+  }
+  @keyframes dot {
+    50% {
+      transform: translateY(-4px);
+      opacity: 0.4;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Keeps a focused field clear of the sticky top bar and bottom actions. */
+    scroll-padding: 5rem 0 8rem;
+    interpolate-size: allow-keywords;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-extrabold tracking-tight;
+    line-height: 1.25;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  h1 {
+    @apply text-2xl sm:text-3xl;
+  }
+  h2 {
+    @apply text-lg sm:text-xl;
+  }
+  h3 {
+    @apply text-base;
+  }
+  a {
+    @apply text-brand underline underline-offset-2;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-warn);
+    outline-offset: 2px;
+  }
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.25s var(--ease-out-soft),
+      content-visibility 0.25s allow-discrete;
+  }
+  details[open]::details-content {
+    height: auto;
+  }
+}
+
+@layer components {
+  .btn-primary,
+  .btn-secondary,
+  .btn-quiet,
+  .btn-danger {
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-control border-2 border-transparent px-5 py-2.5 text-center text-[0.95rem] leading-snug font-bold no-underline transition duration-150 select-none active:scale-[0.97] disabled:pointer-events-none disabled:opacity-55;
+  }
+  .btn-primary {
+    @apply bg-brand text-white hover:bg-brand-dark;
+  }
+  .btn-secondary {
+    @apply border-line bg-surface text-brand hover:border-primary hover:bg-brand-soft;
+  }
+  .btn-quiet {
+    @apply text-brand hover:bg-brand-soft;
+  }
+  .btn-danger {
+    @apply bg-danger-ink text-white;
+  }
+  .input {
+    @apply min-h-12 w-full rounded-control border-2 border-field bg-surface px-3.5 py-2.5 text-base text-ink transition-[border-color,box-shadow] focus:border-brand focus:shadow-[0_0_0_4px_var(--color-brand-soft)] aria-invalid:border-danger-ink;
+  }
+  .card {
+    @apply rounded-card border border-line bg-surface p-4 shadow-soft sm:p-6;
+  }
+  /* A tappable row: icon, text, chevron. */
+  .row {
+    @apply flex min-h-14 w-full cursor-pointer items-center gap-3 px-4 py-3 text-left text-ink no-underline transition-colors hover:bg-brand-soft active:bg-brand-soft;
+  }
+  .safe-bottom {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  /* Native dialog: bottom sheet on phones, centred dialog on larger screens. */
+  .sheet-dialog {
+    @apply m-0 mt-auto max-h-[85dvh] w-full max-w-none flex-col rounded-t-card border-0 bg-surface p-0 text-ink shadow-2xl backdrop:bg-ink/45 open:flex sm:m-auto sm:max-w-md sm:rounded-card;
+    transition:
+      translate 0.25s var(--ease-out-soft),
+      opacity 0.25s;
+  }
+  @starting-style {
+    .sheet-dialog[open] {
+      translate: 0 2rem;
+      opacity: 0;
+    }
+  }
+}
+
+/* While typing on a phone, give the keyboard room instead of showing the tab bar. */
+@media (max-width: 1023px) {
+  body:has(textarea:focus, input:not([type="radio"], [type="checkbox"]):focus) .tab-bar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after,
+  details::details-content {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  nav {
+    display: none;
+  }
+}
