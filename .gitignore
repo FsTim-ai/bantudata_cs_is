@@ -8,3 +8,6 @@ __pycache__/
 node_modules/
 dist/
 .backup-ui-v1/
+
+bantudata-xampp/api/storage/rl_*
+bantudata-xampp/api/config.local.php
