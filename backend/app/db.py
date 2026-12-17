@@ -43,7 +43,6 @@ class Case(Base):
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True, default=uuid.uuid4)
     case_reference: Mapped[str] = mapped_column(String(24), unique=True)
-    # SHA-256 of the secret token given to the creator. The UUID alone grants nothing.
     access_token_hash: Mapped[str] = mapped_column(String(64))
     status: Mapped[str] = mapped_column(String(20), default="draft")
     province: Mapped[str] = mapped_column(String(60))
@@ -151,10 +150,8 @@ class OfficialSource(Base):
 @lru_cache
 def get_sessionmaker() -> sessionmaker[Session]:
     url = get_settings().sqlalchemy_url
-    # hide_parameters keeps case data out of database error messages and logs.
     engine = create_engine(url, pool_pre_ping=True, hide_parameters=True)
     if url.startswith("sqlite"):
-        # SQLite ignores ON DELETE CASCADE unless this is switched on.
         event.listen(engine, "connect", lambda conn, _: conn.execute("PRAGMA foreign_keys=ON"))
     return sessionmaker(engine, expire_on_commit=False)
 

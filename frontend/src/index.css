@@ -1,10 +1,5 @@
 @import "tailwindcss";
 
-/*
- * Design tokens, "pendamping layanan publik".
- * primary (#4F8EF7) is for illustration and accents only: white text on it fails contrast, so
- * buttons and links use brand (#2864C7). warn/danger have darker *-ink variants for text.
- */
 @theme {
   --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
 
@@ -77,7 +72,6 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    /* Keeps a focused field clear of the sticky top bar and bottom actions. */
     scroll-padding: 5rem 0 8rem;
     interpolate-size: allow-keywords;
     -webkit-tap-highlight-color: transparent;
@@ -148,7 +142,6 @@
   .card {
     @apply rounded-card border border-line bg-surface p-4 shadow-soft sm:p-6;
   }
-  /* A tappable row: icon, text, chevron. */
   .row {
     @apply flex min-h-14 w-full cursor-pointer items-center gap-3 px-4 py-3 text-left text-ink no-underline transition-colors hover:bg-brand-soft active:bg-brand-soft;
   }
@@ -156,7 +149,6 @@
     padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
   }
 
-  /* Native dialog: bottom sheet on phones, centred dialog on larger screens. */
   .sheet-dialog {
     @apply m-0 mt-auto max-h-[85dvh] w-full max-w-none flex-col rounded-t-card border-0 bg-surface p-0 text-ink shadow-2xl backdrop:bg-ink/45 open:flex sm:m-auto sm:max-w-md sm:rounded-card;
     transition:
@@ -171,7 +163,6 @@
   }
 }
 
-/* While typing on a phone, give the keyboard room instead of showing the tab bar. */
 @media (max-width: 1023px) {
   body:has(textarea:focus, input:not([type="radio"], [type="checkbox"]):focus) .tab-bar {
     display: none;

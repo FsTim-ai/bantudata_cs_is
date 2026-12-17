@@ -1,7 +1,3 @@
-/**
- * The current check lives in sessionStorage: it survives a refresh and disappears when the tab closes.
- * localStorage only ever holds the keys of cases the user chose to save, never the answers.
- */
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 import { emptyValues, type FormValues } from "./form";
 import type { AnalysisResult, CaseCreated } from "./types";

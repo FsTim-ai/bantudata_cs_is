@@ -38,7 +38,6 @@ export default function History() {
       try {
         await api.deleteCase(saved.case_id, saved.access_token);
       } catch (error) {
-        // Already gone on the server: only the local key is left to remove.
         if (!(error instanceof ApiError && error.status === 404)) throw error;
       }
     },

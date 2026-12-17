@@ -68,7 +68,6 @@ beforeEach(() => {
   failAnalyze = false;
   sessionStorage.clear();
   localStorage.clear();
-  // jsdom has no modal dialogs.
   HTMLDialogElement.prototype.showModal = function () {
     this.open = true;
   };
@@ -132,7 +131,7 @@ describe("main flow", () => {
     renderApp("/mulai");
     await toReview();
     expect(screen.getByText("Rp1.200.000")).toBeTruthy();
-    expect(calls.some((c) => c.url.endsWith("/analyze"))).toBe(false); // nothing sent before confirming
+    expect(calls.some((c) => c.url.endsWith("/analyze"))).toBe(false);
     await click("Periksa sekarang");
 
     expect(await screen.findByRole("heading", { name: "Dulu menerima, sekarang tidak" })).toBeTruthy();

@@ -36,7 +36,6 @@ _INJECTION = re.compile(
     r"|system prompt|jailbreak",
     re.IGNORECASE,
 )
-# Output that promises or decides eligibility is rejected.
 _FORBIDDEN_OUTPUT = re.compile(
     r"(?<!tidak )(?<!belum )\b(pasti|dijamin)\b (akan )?(layak|berhak|menerima|mendapat|cair)",
     re.IGNORECASE,
@@ -104,7 +103,6 @@ def answer_question(question: str, settings: Settings, client: httpx.Client | No
                 answer, ids = _ask_model(question, entries, settings, client)
             return ChatResponse(answer=answer, sources=get_sources(ids), mode="ai", notices=notices)
         except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError) as error:
-            # Log the failure type only: never the question, the key or the response body.
             log.warning("AI answer unavailable: %s", type(error).__name__)
             notices.append("Asisten AI sedang tidak tersedia. Berikut jawaban dari panduan bawaan.")
 

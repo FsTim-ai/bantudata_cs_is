@@ -26,7 +26,6 @@ export default function Start() {
     if (action === "clear") toast("Isian di tab ini sudah dihapus.");
     else navigate("/periksa");
   };
-  // Never throw away answers without asking.
   const ask = (action: "new" | "demo") => (hasDraft ? setPending(action) : run(action));
 
   return (

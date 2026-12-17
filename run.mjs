@@ -1,4 +1,3 @@
-// Jalankan backend dan frontend sekaligus: ./run dev
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { connect } from "node:net";
@@ -23,7 +22,6 @@ function step(label, command, args, options) {
   if (spawnSync(command, args, { stdio: "inherit", ...options }).status !== 0) fail(`Gagal: ${label}`);
 }
 
-// Hanya memasang yang belum ada.
 function prepare() {
   if (!existsSync(python)) {
     step("membuat virtualenv", windows ? "py" : "python3", ["-m", "venv", ".venv"], { cwd: backend });
@@ -35,7 +33,6 @@ function prepare() {
     });
   }
   if (!existsSync(vite)) {
-    // npm di Windows adalah berkas .cmd, sehingga perlu dijalankan lewat shell.
     step("memasang dependensi frontend", "npm install", [], { cwd: frontend, shell: true });
   }
   step("menerapkan migrasi database", python, ["-m", "alembic", "upgrade", "head"], { cwd: backend });
@@ -51,7 +48,6 @@ const portInUse = (port) =>
     socket.once("error", () => resolve(false));
   });
 
-// Port bawaan bisa dipakai proyek lain; ambil port kosong berikutnya.
 async function freePort(first) {
   for (let port = first; port < first + 20; port++) {
     if (!(await portInUse(port))) {
@@ -70,7 +66,6 @@ function stop(code) {
   stopping = true;
   for (const child of children) {
     if (child.exitCode !== null || !child.pid) continue;
-    // Matikan beserta proses turunannya (uvicorn --reload membuat proses anak).
     if (windows) spawnSync("taskkill", ["/pid", String(child.pid), "/T", "/F"], { stdio: "ignore" });
     else child.kill("SIGTERM");
   }

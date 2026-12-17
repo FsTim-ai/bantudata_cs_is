@@ -65,7 +65,6 @@ export type Tone = "clarify" | "incomplete" | "clear";
 export const TONE: Record<Tone, { icon: LucideIcon; text: string; soft: string; edge: string }> = {
   clarify: { icon: SearchCheck, text: "text-warn-ink", soft: "bg-warn-soft", edge: "border-l-warn" },
   incomplete: { icon: CircleHelp, text: "text-brand-dark", soft: "bg-brand-soft", edge: "border-l-primary" },
-  // Deliberately not green: finding nothing does not confirm anything.
   clear: { icon: Info, text: "text-muted", soft: "bg-line/60", edge: "border-l-field" },
 };
 

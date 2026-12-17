@@ -94,7 +94,6 @@ export default function Wizard() {
     document.title = "Pemeriksaan data | BantuData";
   }, []);
 
-  // Keep a temporary copy in this tab only.
   useEffect(() => {
     const subscription = methods.watch((next) => update({ values: next as FormValues, result: null }));
     return () => subscription.unsubscribe();
@@ -294,7 +293,6 @@ export default function Wizard() {
             </div>
           )}
 
-          {/* Within thumb reach, and part of the page flow so it never hides the last field. */}
           <div className="safe-bottom sticky bottom-0 z-20 -mx-4 mt-5 flex gap-2 border-t border-line bg-canvas/95 px-4 pt-3 backdrop-blur">
             <button type="button" className="btn-secondary !px-4" onClick={() => (step === 0 ? navigate("/mulai") : setStep(step - 1))}>
               <ArrowLeft aria-hidden="true" size={19} />

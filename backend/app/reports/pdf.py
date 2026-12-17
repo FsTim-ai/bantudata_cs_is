@@ -15,7 +15,6 @@ from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
 from ..schemas import DocumentType, ReportDraft
 from .builder import TITLES, format_date
 
-# Bitstream Vera ships with reportlab, so output is identical on Windows and Linux.
 pdfmetrics.registerFont(TTFont("Vera", "Vera.ttf"))
 pdfmetrics.registerFont(TTFont("VeraBd", "VeraBd.ttf"))
 _GLYPHS = pdfmetrics.getFont("Vera").face.charToGlyph
@@ -25,7 +24,6 @@ NOTICE = (
     "resmi pemerintah, bukan keputusan kelayakan bantuan, dan belum dikirim ke instansi mana pun."
 )
 FOOTER = "Dibuat mandiri. Bukan dokumen resmi pemerintah."
-# Editing aids on screen; a printed letter does not carry these headings.
 _LETTER_HIDDEN_HEADINGS = {"Tujuan surat", "Pembuka", "Penutup"}
 
 _TITLE = ParagraphStyle("title", fontName="VeraBd", fontSize=14, leading=19, spaceAfter=4)
@@ -68,7 +66,6 @@ def render_pdf(draft: ReportDraft) -> bytes:
             story.append(Spacer(1, 4 * mm))
         else:
             story.append(Paragraph(_safe(section.heading), _HEADING))
-        # One paragraph per line so long sections can break across pages.
         for line in section.body.split("\n"):
             story.append(Paragraph(_safe(line), _BODY) if line.strip() else Spacer(1, 3 * mm))
 

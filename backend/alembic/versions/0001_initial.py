@@ -126,8 +126,6 @@ def upgrade() -> None:
         sa.Column("note", sa.Text, nullable=False),
     )
 
-    # On Supabase the public schema is reachable through the REST API. RLS with no policies denies
-    # every anon/authenticated request; the backend connects as the table owner and is unaffected.
     if op.get_context().dialect.name == "postgresql":
         for table in TABLES:
             op.execute(f"ALTER TABLE {table} ENABLE ROW LEVEL SECURITY")

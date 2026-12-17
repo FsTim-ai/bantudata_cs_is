@@ -1,4 +1,3 @@
-// Mirrors backend/app/schemas.py
 export type Certainty =
   | "OBSERVED_DIFFERENCE"
   | "NEEDS_CLARIFICATION"

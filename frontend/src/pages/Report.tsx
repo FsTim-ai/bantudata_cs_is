@@ -14,10 +14,8 @@ const TYPES = [
   ["surat_permohonan", "Surat permohonan", "Draf surat meminta pemeriksaan data, Anda yang tanda tangani.", FileSignature],
 ] as const;
 
-// Letter parts the PDF prints without a heading (backend/app/reports/pdf.py).
 const UNTITLED = ["Tujuan surat", "Pembuka", "Penutup"];
 
-// Mirrors the labels in backend/app/engine/completeness.py.
 const CHECKLIST = [
   "Riwayat bantuan sebelumnya",
   "Status bantuan saat ini",
@@ -74,7 +72,7 @@ export default function Report() {
   };
 
   const edit = (index: number, body: string) => {
-    pdf.reset(); // the downloaded file no longer matches the draft
+    pdf.reset();
     setDraft((d) => d && { ...d, sections: d.sections.map((s, i) => (i === index ? { ...s, body } : s)) });
   };
 

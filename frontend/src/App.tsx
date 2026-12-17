@@ -14,7 +14,6 @@ import Results from "./pages/Results";
 import Start from "./pages/Start";
 import Wizard from "./pages/Wizard";
 
-// [path, label, icon, other paths that belong to this tab]
 const TABS = [
   ["/", "Beranda", House, []],
   ["/mulai", "Periksa", ClipboardCheck, ["/periksa", "/hasil"]],
@@ -65,7 +64,6 @@ export default function App() {
   useEffect(() => {
     window.scrollTo?.(0, 0);
   }, [pathname]);
-  // The questionnaire has its own bottom actions; a tab bar there would compete with them.
   const focused = pathname === "/periksa";
 
   return (

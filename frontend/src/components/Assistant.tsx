@@ -41,7 +41,6 @@ export default function Assistant() {
     if (text.trim().length >= 3 && !ask.isPending) ask.mutate(text.trim());
   };
 
-  // Start reading a new answer from its question, not from its last line.
   useEffect(() => {
     latest.current?.scrollIntoView?.({ block: "start" });
   }, [history.length]);

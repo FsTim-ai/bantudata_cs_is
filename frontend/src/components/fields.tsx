@@ -90,7 +90,6 @@ export function TextField(
   );
 }
 
-/** A number with large minus/plus buttons; it can still be typed. */
 export function CountField(props: FieldProps & { min: number; max: number }) {
   const { name, hint, min, max } = props;
   const { error, describedBy } = useFieldMeta(name, hint);
@@ -155,7 +154,6 @@ export function SelectField(props: FieldProps & { options: readonly Option[] }) 
   );
 }
 
-/** Province chooser as a searchable bottom sheet. */
 export function ProvinceField() {
   const { error } = useFieldMeta("province");
   const { field } = useController<FormValues>({ name: "province" });

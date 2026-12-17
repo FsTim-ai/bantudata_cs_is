@@ -109,7 +109,6 @@ class SupportingDocument(StrEnum):
 class CaseInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    # Required
     province: _text(60) = Field(min_length=2)
     regency: _text(80) = Field(min_length=2)
     household_size: int = Field(ge=1, le=30)
@@ -117,7 +116,6 @@ class CaseInput(BaseModel):
     current_status: CurrentStatus
     official_check: Answer
 
-    # Optional
     district: _optional_text(80) = None
     village: _optional_text(80) = None
     residence_status: ResidenceStatus = ResidenceStatus.UNKNOWN
@@ -181,7 +179,7 @@ class Certainty(StrEnum):
 class Evidence(BaseModel):
     label: str
     value: str
-    origin: str  # "reported" (by the user) or "unknown"
+    origin: str
 
 
 class Finding(BaseModel):
@@ -317,5 +315,5 @@ class Source(BaseModel):
 class ChatResponse(BaseModel):
     answer: str
     sources: list[Source]
-    mode: str  # "ai" or "panduan" (rule-based fallback)
+    mode: str
     notices: list[str]

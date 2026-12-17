@@ -1,7 +1,6 @@
 import { CircleCheck, CircleX, X } from "lucide-react";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
-/** Bottom sheet / dialog on the native <dialog>: focus trapping and Escape come with it. */
 export function Sheet({
   open,
   onClose,
@@ -115,7 +114,6 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   );
 }
 
-/** Copy to clipboard and say what actually happened. */
 export function useCopy() {
   const toast = useToast();
   return useCallback(

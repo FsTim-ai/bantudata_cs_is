@@ -81,7 +81,6 @@ DEFAULT_ANSWER = (
 
 def retrieve(question: str, limit: int = 3) -> list[Entry]:
     text = question.lower()
-    # Longer (more specific) keywords weigh more.
     scored = [(sum(len(k.split()) + (len(k) > 4) for k in e.keywords if k in text), e) for e in ENTRIES]
     scored.sort(key=lambda pair: pair[0], reverse=True)
     return [e for score, e in scored[:limit] if score > 0]

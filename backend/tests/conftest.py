@@ -4,7 +4,6 @@ from pathlib import Path
 
 _db = Path(tempfile.mkdtemp()) / "test.db"
 os.environ.update(
-    # Set TEST_DATABASE_URL to run the suite against an EMPTY, disposable PostgreSQL database.
     DATABASE_URL=os.environ.get("TEST_DATABASE_URL") or f"sqlite:///{_db.as_posix()}",
     APP_ENV="test",
     GEMINI_API_KEY="",

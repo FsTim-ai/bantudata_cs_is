@@ -2,7 +2,6 @@
 
 import re
 
-# 16 digits, optionally separated by spaces, dots or dashes.
 _ID_NUMBER = re.compile(r"(?<!\d)\d(?:[ .\-]?\d){15}(?!\d)")
 
 ID_NUMBER_MESSAGE = (

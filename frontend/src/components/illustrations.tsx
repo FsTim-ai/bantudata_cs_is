@@ -1,6 +1,3 @@
-/** Flat inline illustrations. Decorative only, so they are hidden from screen readers. */
-
-/** "Lembar", the companion: a sheet of paper with a friendly face. */
 export function Mascot({ className = "size-20", mood = "smile" }: { className?: string; mood?: "smile" | "think" }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 80 80" className={className}>
@@ -41,7 +38,6 @@ export function FamilyScene({ className = "w-full" }: { className?: string }) {
     <svg aria-hidden="true" viewBox="0 26 320 144" className={className}>
       <path d="M12 170C6 92 74 34 160 34s154 58 148 136Z" fill="#eaf2ff" />
       <circle cx="262" cy="48" r="16" fill="#ffd98a" />
-      {/* house */}
       <path d="M34 94 72 64l38 30v60H34Z" fill="#fff" stroke="#bcd3fb" strokeWidth="3" strokeLinejoin="round" />
       <path d="M26 98 72 62l46 36" fill="none" stroke="#2864c7" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
       <rect x="62" y="122" width="20" height="32" rx="4" fill="#4f8ef7" />

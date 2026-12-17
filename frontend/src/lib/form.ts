@@ -12,7 +12,6 @@ const text = (max: number) =>
 
 const required = (label: string) => text(80).refine((v) => v.trim().length >= 2, `${label} wajib diisi.`);
 
-// Numbers stay strings in the form so that "" (unknown) never becomes 0.
 const wholeNumber = (min: number, max: number, message: string) =>
   z.string().refine((v) => v === "" || (/^\d+$/.test(v) && +v >= min && +v <= max), message);
 
@@ -110,7 +109,6 @@ export const emptyValues: FormValues = {
   documents: [],
 };
 
-/** SIMULATION data only. */
 export const demoValues: FormValues = {
   ...emptyValues,
   province: "Jawa Tengah",

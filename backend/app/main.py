@@ -59,7 +59,6 @@ def _purge() -> None:
 
 
 async def _purge_regularly() -> None:
-    # Retention must hold even when nobody is using the application.
     while True:
         await asyncio.to_thread(_purge)
         await asyncio.sleep(PURGE_INTERVAL_SECONDS)
@@ -67,7 +66,6 @@ async def _purge_regularly() -> None:
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
-    # Runs even when new storage is disabled, so previously saved cases still expire.
     task = asyncio.create_task(_purge_regularly())
     yield
     task.cancel()
@@ -90,7 +88,6 @@ def create_app() -> FastAPI:
                 return _error(411, "Ukuran permintaan tidak diketahui.")
             if int(length) > MAX_BODY_BYTES:
                 return _error(413, "Permintaan terlalu besar.")
-            # JSON only: file uploads are not accepted anywhere in this application.
             media_type = request.headers.get("content-type", "").split(";")[0].strip().lower()
             if int(length) and media_type != "application/json":
                 return _error(415, "Hanya data JSON yang diterima. Unggah dokumen tidak didukung.")
@@ -111,7 +108,6 @@ def create_app() -> FastAPI:
             response.headers["Cache-Control"] = "no-store"
         return response
 
-    # Added last so CORS headers are also present on the error responses above.
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[settings.frontend_url.rstrip("/")],
@@ -122,7 +118,6 @@ def create_app() -> FastAPI:
 
     @app.exception_handler(RequestValidationError)
     async def invalid_input(_: Request, error: RequestValidationError):
-        # Never echo the submitted values back: they may contain personal data.
         details = [
             {
                 "field": ".".join(str(part) for part in e["loc"] if part not in ("body", "case")),

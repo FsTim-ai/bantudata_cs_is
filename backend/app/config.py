@@ -27,7 +27,6 @@ class Settings(BaseSettings):
 
     @property
     def sqlalchemy_url(self) -> str:
-        # Supabase and most hosts hand out postgresql:// URLs; use the psycopg 3 driver.
         for prefix in ("postgres://", "postgresql://"):
             if self.database_url.startswith(prefix):
                 return "postgresql+psycopg://" + self.database_url[len(prefix):]

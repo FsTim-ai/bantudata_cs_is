@@ -64,7 +64,6 @@ def _hash(token: str) -> str:
 
 
 def _aware(value):
-    # SQLite drops the timezone; every stored timestamp is UTC.
     return value if value.tzinfo else value.replace(tzinfo=UTC)
 
 
@@ -84,7 +83,6 @@ def owned_case(
         db.delete(case)
         db.commit()
         case = None
-    # Same answer for "does not exist" and "not yours", so existence is not revealed.
     if case is None or not secrets.compare_digest(case.access_token_hash, _hash(x_case_token)):
         raise HTTPException(404, "Kasus tidak ditemukan.")
     return case
