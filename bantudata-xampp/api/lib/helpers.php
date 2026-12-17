@@ -137,3 +137,15 @@ function rate_limited(string $ip, string $bucket, int $limit): bool
     }
     return $blocked;
 }
+
+function client_ip(): string
+{
+    $remote = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+    if (getenv('BANTUDATA_TRUST_PROXY') === '1') {
+        $forwarded = trim(explode(',', (string) ($_SERVER['HTTP_X_FORWARDED_FOR'] ?? ''))[0]);
+        if ($forwarded !== '' && filter_var($forwarded, FILTER_VALIDATE_IP) !== false) {
+            return $forwarded;
+        }
+    }
+    return $remote;
+}

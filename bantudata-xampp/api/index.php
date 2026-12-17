@@ -28,7 +28,7 @@ function guard(string $method, string $route): void
 
     $isAi = str_starts_with($route, 'assistant');
     $limit = (int) cfg($isAi ? 'ai_rate_limit_per_minute' : 'rate_limit_per_minute');
-    if (rate_limited($_SERVER['REMOTE_ADDR'] ?? 'unknown', $isAi ? 'ai' : 'api', $limit)) {
+    if (rate_limited(client_ip(), $isAi ? 'ai' : 'api', $limit)) {
         throw new HttpError(429, 'Terlalu banyak permintaan. Coba lagi sebentar.');
     }
 }
